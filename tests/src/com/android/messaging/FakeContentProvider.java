@@ -132,7 +132,7 @@ public class FakeContentProvider extends ContentProvider {
 
                 return cursor;
             } catch (final RemoteException e) {
-                e.printStackTrace();
+                LogUtil.e(LogUtil.BUGLE_TAG, "FakeContentProvider: query failed", e);
             }
         }
         return null;
@@ -145,7 +145,7 @@ public class FakeContentProvider extends ContentProvider {
             try {
                 type = mProvider.getType(uri);
             } catch (final RemoteException e) {
-                e.printStackTrace();
+                LogUtil.e(LogUtil.BUGLE_TAG, "FakeContentProvider: getType failed", e);
             }
         }
         return type;
