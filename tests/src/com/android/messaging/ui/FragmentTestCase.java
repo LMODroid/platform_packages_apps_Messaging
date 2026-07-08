@@ -20,6 +20,7 @@ import android.app.Fragment;
 import android.app.FragmentManager;
 import android.content.res.Configuration;
 import android.view.View;
+import android.util.Log;
 
 /**
  * Helper class that extends Bugle.ui.ActivityInstrumentationTestCase to provide common behavior
@@ -27,6 +28,7 @@ import android.view.View;
  */
 public abstract class FragmentTestCase<T extends Fragment>
     extends BugleActivityInstrumentationTestCase<TestActivity> {
+    private static final String TAG = "FragmentTestCase";
 
     protected T mFragment;
     protected Class<T> mFragmentClass;
@@ -88,7 +90,7 @@ public abstract class FragmentTestCase<T extends Fragment>
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                Log.w(TAG, "Sleep interrupted", e);
             }
         }
         super.tearDown();
