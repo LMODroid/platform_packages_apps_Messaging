@@ -25,6 +25,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import androidx.appcompat.mms.pdu.GenericPdu;
 import androidx.appcompat.mms.pdu.PduHeaders;
 import androidx.appcompat.mms.pdu.PduParser;
@@ -385,7 +386,7 @@ abstract class MmsRequest implements Parcelable {
         final ClassLoader classLoader = MmsRequest.class.getClassLoader();
         mUseWakeLock = in.readByte() != 0;
         mLocationUrl = in.readString();
-        mPduUri = in.readParcelable(classLoader);
-        mPendingIntent = in.readParcelable(classLoader);
+        mPduUri = ParcelCompat.readParcelable(in, classLoader, Uri.class);
+        mPendingIntent = ParcelCompat.readParcelable(in, classLoader, PendingIntent.class);
     }
 }

@@ -19,6 +19,7 @@ package androidx.appcompat.mms;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import androidx.core.content.IntentCompat;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -352,8 +353,8 @@ class MmsNetworkManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
             return intent.getIntExtra(ConnectivityManager.EXTRA_NETWORK_TYPE, TYPE_NONE);
         } else {
-            final NetworkInfo info = intent.getParcelableExtra(
-                    ConnectivityManager.EXTRA_NETWORK_INFO);
+            final NetworkInfo info = IntentCompat.getParcelableExtra(intent,
+                    ConnectivityManager.EXTRA_NETWORK_INFO, NetworkInfo.class);
             if (info != null) {
                 return info.getType();
             }
